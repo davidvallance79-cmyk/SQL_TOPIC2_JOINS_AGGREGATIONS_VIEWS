@@ -1,0 +1,142 @@
+[
+  {
+    "type": "singleSelect",
+    "question": "Which JOIN returns only rows with matching values in both tables?",
+    "options": ["LEFT JOIN", "INNER JOIN", "RIGHT JOIN", "FULL OUTER JOIN"],
+    "answer": [1],
+    "explanation": "INNER JOIN returns only rows that have matching values in both tables."
+  },
+  {
+    "type": "singleSelect",
+    "question": "If you want all authors, even those without books, which JOIN do you use?",
+    "options": ["INNER JOIN", "LEFT JOIN", "RIGHT JOIN", "FULL OUTER JOIN"],
+    "answer": [1],
+    "explanation": "LEFT JOIN preserves all rows from the left table and shows NULLs if no match exists."
+  },
+  {
+    "type": "singleSelect",
+    "question": "What does ON a.AuthorID = b.AuthorID specify in a JOIN?",
+    "options": ["Filter condition", "Grouping condition", "Join condition", "View definition"],
+    "answer": [2],
+    "explanation": "The ON clause specifies the join condition between tables."
+  },
+  {
+    "type": "singleSelect",
+    "question": "Which JOIN preserves all rows from the right table?",
+    "options": ["LEFT JOIN", "INNER JOIN", "RIGHT JOIN", "FULL OUTER JOIN"],
+    "answer": [2],
+    "explanation": "RIGHT JOIN returns all rows from the right table and matched rows from the left."
+  },
+  {
+    "type": "singleSelect",
+    "question": "If Customers have no Orders, which JOIN shows them with NULLs for Orders?",
+    "options": ["INNER JOIN", "LEFT JOIN", "RIGHT JOIN", "FULL OUTER JOIN"],
+    "answer": [1],
+    "explanation": "LEFT JOIN keeps all customers even if they have no orders."
+  },
+  {
+    "type": "singleSelect",
+    "question": "Which JOIN type is best for finding products that have never been ordered?",
+    "options": ["INNER JOIN", "LEFT JOIN", "RIGHT JOIN", "FULL OUTER JOIN"],
+    "answer": [1],
+    "explanation": "LEFT JOIN with a WHERE clause checking for NULL order IDs finds products never ordered."
+  },
+  {
+    "type": "singleSelect",
+    "question": "What does c.CustomerName mean in a query?",
+    "options": ["Column alias", "Table alias", "View name", "Aggregate function"],
+    "answer": [1],
+    "explanation": "The prefix 'c' is a table alias for Customers."
+  },
+  {
+    "type": "singleSelect",
+    "question": "Which function counts rows?",
+    "options": ["SUM", "COUNT", "AVG", "MAX"],
+    "answer": [1],
+    "explanation": "COUNT() returns the number of rows."
+  },
+  {
+    "type": "singleSelect",
+    "question": "Which clause groups rows before aggregation?",
+    "options": ["WHERE", "GROUP BY", "HAVING", "ORDER BY"],
+    "answer": [1],
+    "explanation": "GROUP BY groups rows into summary sets."
+  },
+  {
+    "type": "singleSelect",
+    "question": "Which clause filters aggregated results?",
+    "options": ["WHERE", "GROUP BY", "HAVING", "ORDER BY"],
+    "answer": [2],
+    "explanation": "HAVING filters groups after aggregation."
+  },
+  {
+    "type": "singleSelect",
+    "question": "What does SELECT Category, COUNT(BookID) FROM Books GROUP BY Category return?",
+    "options": ["Total books overall", "Count of books per category", "Average price per category", "Books with NULL category"],
+    "answer": [1],
+    "explanation": "It counts the number of books in each category."
+  },
+  {
+    "type": "singleSelect",
+    "question": "Which function finds the highest value?",
+    "options": ["MIN", "MAX", "AVG", "SUM"],
+    "answer": [1],
+    "explanation": "MAX() returns the largest value in a set."
+  },
+  {
+    "type": "singleSelect",
+    "question": "What does SELECT CustomerID, SUM(Quantity) FROM OrderDetails GROUP BY CustomerID show?",
+    "options": ["Total customers", "Total items ordered per customer", "Average items per order", "Customers with no orders"],
+    "answer": [1],
+    "explanation": "It shows the total items ordered per customer."
+  },
+  {
+    "type": "singleSelect",
+    "question": "Which query finds authors with more than 5 books?",
+    "options": ["WHERE COUNT(BookID) > 5", "HAVING COUNT(BookID) > 5", "GROUP BY COUNT(BookID) > 5", "ORDER BY COUNT(BookID) > 5"],
+    "answer": [1],
+    "explanation": "HAVING is used to filter aggregated results."
+  },
+  {
+    "type": "singleSelect",
+    "question": "What is a VIEW in SQL?",
+    "options": ["A physical table", "A stored query", "A temporary index", "A schema"],
+    "answer": [1],
+    "explanation": "A VIEW is a stored query that acts like a virtual table."
+  },
+  {
+    "type": "singleSelect",
+    "question": "Which statement creates a view?",
+    "options": ["CREATE TABLE", "CREATE VIEW", "CREATE INDEX", "CREATE SCHEMA"],
+    "answer": [1],
+    "explanation": "CREATE VIEW defines a new view."
+  },
+  {
+    "type": "singleSelect",
+    "question": "Why use a VIEW?",
+    "options": ["To store raw data", "To simplify complex queries", "To replace GROUP BY", "To enforce primary keys"],
+    "answer": [1],
+    "explanation": "Views simplify complex queries and can hide sensitive columns."
+  },
+  {
+    "type": "singleSelect",
+    "question": "What does CREATE VIEW CustomerOrders AS SELECT c.CustomerName, o.OrderDate ... show?",
+    "options": ["All customers only", "Customers and their order dates", "Orders without customers", "Products sold"],
+    "answer": [1],
+    "explanation": "The view shows customers and their order dates."
+  },
+  {
+    "type": "singleSelect",
+    "question": "Can you query a VIEW like a table?",
+    "options": ["No", "Yes", "Only with GROUP BY", "Only with INNER JOIN"],
+    "answer": [1],
+    "explanation": "Views can be queried just like tables."
+  },
+  {
+    "type": "singleSelect",
+    "question": "Which scenario benefits most from a VIEW?",
+    "options": ["Repeated complex joins", "Counting rows", "Creating indexes", "Dropping tables"],
+    "answer": [0],
+    "explanation": "Views are ideal for simplifying repeated complex joins."
+  }
+]

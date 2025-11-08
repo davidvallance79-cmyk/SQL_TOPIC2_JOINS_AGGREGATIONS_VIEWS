@@ -1,0 +1,88 @@
+Activity 2: Group By Challenge (45 mins)
+
+#Objective: To practice using aggregate functions and the GROUP BY
+#Outcome: Students will be able to write queries that summarize data.
+#Steps:
+#The instructor provides a sample database (or a few tables with data) for a sales system.
+#The instructor poses questions to the class, such as:
+#"How many products are in each product category?"
+#"What is the total sales amount for each customer?"
+#"Which sales representative has the highest average sale amount?"
+#Students work in small groups to write the SQL query to answer each question.
+#Each group shares their query, and the class discusses the solution.
+#Instructions to Students: For each question, first identify what you need to count, sum, or average. Then, identify how you need to group the data.
+
+SELECT CategoryName, COUNT(*) AS ProductCount
+FROM Products
+JOIN Categories ON Products.CategoryID = Categories.CategoryID
+GROUP BY CategoryName;
+
+SELECT Customers.CustomerName, SUM(orders.TotalAmount) AS TotalSpent
+FROM Orders
+JOIN customers ON orders.customerID = Customers.CustomersID
+GROUP BY Customers.Customersname;
+
+SELECT SalesRepID, AVG(TotalAmount) AS AvgSale
+FROM Orders
+GROUP BY SalesRepID
+ORDER BY AvgSale DESC
+LIMIT 1;
+
+
+
+#Activity 3: Lab - Creating a 'Report' View (60 mins)
+
+
+#Objective: To simplify a complex query by creating a view.
+#Outcome: Students will write a CREATE VIEW statement and query it.
+#Steps:
+#Students work individually in a database environment.
+#First, they must write a complex query that joins Customers, Orders, and Products to get a list of customer names, product names, and order dates.
+#Next, they must take that SELECT statement and use it to create a view named CustomerOrderReport.
+#Finally, they must write a simple query against the view, like SELECT * FROM CustomerOrderReport WHERE CustomerName = 'John Smith';, to see how it simplifies data access.
+#Instructions to Students: Get the complex JOIN query working first. Once you have the results you want, simply put CREATE VIEW YourViewName AS in front of it. Then you can query your view like a regular table.
+ 
+
+Self-Exercises
+
+Write a query to get the names of all Authors and the titles of the Books they have written. Use an INNER JOIN.
+Write a query to list all Authors, and if they have written a book, show the book's title. If not, the title should be NULL. (Hint: Use a LEFT JOIN).
+Write a query to count the total number of books in the Books
+Write a query to find the number of books each author has written. The result should show the author's name and their book count.
+What is the difference between the WHERE clause and the HAVING clause?
+Write a query to find authors who have written more than 5 books.
+Create a view called BookDetails that shows the book title and the author's name.
+Write a SELECT statement that uses your BookDetails
+ 
+
+Team Lab Work
+
+Task: Your team will perform a data analysis task on a sample e-commerce database.
+Requirements:
+The database has tables for Customers, Orders, Products, and Categories.
+Write a single SQL script that answers the following questions:
+What is the total revenue per product category?
+Who are the top 5 customers by total spending?
+What is the average number of items per order?
+List all products that have never been ordered.
+For each question, the query should be well-commented.
+Create a view named ProductSalesReport that shows ProductName, CategoryName, QuantitySold, and TotalRevenue for each product.
+Deliverable: A GitHub repository with a single, well-commented .sql file containing the queries and the CREATE VIEW
+ 
+
+Assignment
+
+Using a database with tables for Movies, Actors, and a linking table MovieActors:
+
+Write a query to list all movies released after the year 2010.
+Write a query to find all actors who have appeared in the movie 'Inception'.
+Write a query to find the top 10 actors who have appeared in the most movies.
+Write a query to find the average number of actors per movie.
+Create a view called MovieCast that lists the movie title and the full name of every actor in it.
+ 
+
+Short Answers Test
+
+Explain the conceptual difference between an INNER JOIN and a LEFT JOIN using a real-world example (e.g., Students and Lockers).
+Provide an SQL query that uses COUNT, GROUP BY, and HAVING all in one statement. Explain what the query accomplishes.
+Describe two distinct scenarios where creating a VIEW would be highly beneficial.
